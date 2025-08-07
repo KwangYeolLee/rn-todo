@@ -1,21 +1,13 @@
-import React from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer } from '@react-navigation/native';
-import AuthStack from './src/navigations/AuthStack';
-import MainStack from './src/navigations/MainStack';
-import { useState } from 'react';
+import React from "react";
+import { StatusBar } from "expo-status-bar";
+import { UserProvider } from "./src/contexts/UserContext";
+import Navigation from "./src/navigations/Navigation";
 
 export default function App() {
-  const [user, setUser] = useState(null);
-
   return (
-    <NavigationContainer>
+    <UserProvider>
       <StatusBar style="dark" />
-      {user ? (
-        <MainStack user={user} setUser={setUser} />
-      ) : (
-        <AuthStack user={user} setUser={setUser} />
-      )}
-    </NavigationContainer>
+      <Navigation />
+    </UserProvider>
   );
-};
+}

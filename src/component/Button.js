@@ -1,21 +1,35 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, ActivityIndicator } from "react-native";
 import PropTypes from "prop-types";
-import { GRAY, PRIMARY, WHITE } from "../colors";
+import { PRIMARY, WHITE, DANGER } from "../colors";
 
-const Button = ({ title, onPress, disabled, isLoading }) => {
+export const ButtonTypes = {
+  PRIMARY: "PRIMARY",
+  DANGER: "DANGER",
+};
+
+const Button = ({
+  title,
+  onPress,
+  disabled,
+  isLoading,
+  buttonType = ButtonTypes.PRIMARY,
+}) => {
+  const colors = { PRIMARY, DANGER };
+
   return (
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [
         styles.container,
-        pressed && { backgroundColor: PRIMARY.DARK },
-        disabled && { backgroundColor: PRIMARY.LIGHT, opacity: 0.6 },
+        { backgroundColor: colors[buttonType].DEFAULT },
+        pressed && { backgroundColor: colors[buttonType].DARK },
+        disabled && { backgroundColor: colors[buttonType].LIGHT, opacity: 0.6 },
       ]}
       disabled={disabled}
     >
       {isLoading ? (
-        <ActivityIndicator size="small" color={GRAY.DARK} />
+        <ActivityIndicator size="small" color={WHITE} />
       ) : (
         <Text style={styles.title}>{title}</Text>
       )}
@@ -23,11 +37,16 @@ const Button = ({ title, onPress, disabled, isLoading }) => {
   );
 };
 
+Button.defaultProps = {
+  buttonType: ButtonTypes.PRIMARY,
+};
+
 Button.propTypes = {
   title: PropTypes.string.isRequired,
   onPress: PropTypes.func.isRequired,
   disabled: PropTypes.bool,
   isLoading: PropTypes.bool,
+  buttonType: PropTypes.oneOf(Object.values(ButtonTypes)),
 };
 
 const styles = StyleSheet.create({
@@ -36,7 +55,6 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: PRIMARY.DEFAULT,
   },
   title: {
     color: WHITE,

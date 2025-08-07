@@ -11,13 +11,15 @@ import Button from "../component/Button";
 import { signIn } from "../api/auth";
 import PropTypes from "prop-types";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useUserContext } from "../contexts/UserContext";
 
-const SignInScreen = ({ setUser }) => {
+const SignInScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const passwordRef = useRef(null);
   const [disabled, setDisabled] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const { setUser } = useUserContext();
 
   useEffect(() => {
     setDisabled(!email || !password);
